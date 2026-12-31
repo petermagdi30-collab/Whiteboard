@@ -422,7 +422,8 @@ function applyTexLabels(){if(!window.MathJax||!MathJax.tex2svg)return;
   for(const k in STEX){const el=root.querySelector(`[data-k=${k}] .ckl .s`),s=texSvg(STEX[k]);if(el&&s){el.replaceChildren(s);el.classList.add('tx')}}
   for(const k in ATEX){const el=root.querySelector(`[data-k=${k}] .ckl .a`),s=texSvg(ATEX[k]);if(el&&s){el.replaceChildren(s);el.classList.add('tx')}}}
 let mjOK=false,mj=null;const MJ=()=>mj||(mj=(H.loadMJ?H.loadMJ():Promise.reject()).then(m=>{mjOK=true;applyTexLabels();render();return m}).catch(()=>null));
-function texNode(t){if(mjOK&&window.MathJax&&MathJax.tex2svg){try{const n=MathJax.tex2svg(t,{display:false});const s=n.querySelector('svg');if(s){s.style.maxWidth='none';return n}}catch(e){}}const d=document.createElement('span');d.textContent=t.replace(/\\(frac|left|right|mathrm|,|\\)/g,'').replace(/[{}]/g,'');return d}
+function texNode(t){if(mjOK&&window.MathJax&&MathJax.tex2svg){try{const n=MathJax.tex2svg(t,{display:false});const s=n.querySelector('svg');if(s){s.style.maxWidth='none';return n}}catch(e){}}const d=document.createElement('span');d.textContent=plainTex(t);return d}
+function plainTex(t){return t.replace(/\\color\{[^}]*\}/g,'').replace(/\\vert/g,'|').replace(/\\square|\\Box/g,'▢').replace(/\\sqrt/g,'√').replace(/\\times/g,'×').replace(/\\div/g,'÷').replace(/\\pi/g,'π').replace(/\\theta/g,'θ').replace(/\\pm/g,'±').replace(/\\cdot/g,'·').replace(/\\int/g,'∫').replace(/\\sum/g,'Σ').replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g,'($1)/($2)').replace(/\\[a-zA-Z]+/g,'').replace(/\\[,;! ]/g,'').replace(/[{}]/g,'')}
 function naturalTeX(){const s=st.res===null?st.inp.slice(0,st.cur)+'▮'+st.inp.slice(st.cur):st.inp;if(!s)return null;
   const fill=x=>x.replace(/\(\)/g,'(▢)').replace(/\(,/g,'(▢,').replace(/,(?=[,)])/g,',▢').replace(/,$/,',▢');
   const tries=[s,s+'▢',s+'▢)'].map(fill);for(const t of tries){try{const tr=parse(t);if(tr)return tex(tr)}catch(e){}}return null}
