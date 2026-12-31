@@ -188,7 +188,7 @@ const KEYS={shift:['SHIFT'],alpha:['ALPHA'],calc:['CALC','SOLVE','='],int:['∫�
 const BASEL={sq:'DEC',pow:'HEX',log:'BIN',ln:'OCT'};
 const root=document.createElement('div');root.id='calc';root.hidden=true;root.tabIndex=-1;root.setAttribute('role','dialog');root.setAttribute('aria-label','Scientific calculator');
 const keyBtn=(id,cls='')=>{const k=KEYS[id];return`<div class="ck ${cls}" data-k="${id}"><span class="ckl">${k[1]?`<b class="s">${k[1]}</b>`:''}${k[2]?`<b class="a">${k[2]}</b>`:''}</span><button data-ck="${id}" aria-label="${k[0]}">${k[0]}</button></div>`};
-root.innerHTML=`<div class="cbar" id="cbar"><i class="grip" aria-hidden="true"></i><div class="ctabs" role="tablist"><button role="tab" data-ctab="sci" aria-selected="true">Scientific</button><button role="tab" data-ctab="gra" aria-selected="false">Graphing</button></div><span></span><button data-cact="copy" title="Copy this calculation onto the board">Copy to board</button><button data-cact="close" aria-label="Close calculator">×</button></div>
+root.innerHTML=`<div class="cbar" id="cbar"><i class="grip" aria-hidden="true"></i><b>Calculator</b><em>Drag to move</em><span></span><button data-cact="copy" title="Copy this calculation onto the board">Copy to board</button><button data-cact="close" aria-label="Close calculator">×</button></div>
 <div class="cbody"><div class="lcd"><div class="ind" id="cind"></div><div class="scr" id="cscr"></div></div>
 <div class="ctop"><div class="cside">${keyBtn('shift','sh')}${keyBtn('alpha','al')}${keyBtn('calc')}${keyBtn('int')}</div>
 <div class="dpad"><button data-ck="up" aria-label="Up">▲</button><button data-ck="left" aria-label="Left">◀</button><button data-ck="right" aria-label="Right">▶</button><button data-ck="down" aria-label="Down">▼</button><span>REPLAY</span></div>
@@ -480,6 +480,6 @@ function fit(){if(root.hidden)return;const p=root.offsetParent;if(!p)return;root
   if(root.style.left){const l=parseFloat(root.style.left);root.style.left=Math.max(0,Math.min(pw-nw*s-6,l))+'px'}
   const t=parseFloat(root.style.top)||10;root.style.top=Math.max(6,Math.min(ph-nh*s-6,t))+'px'}
 {const ro=new ResizeObserver(()=>fit());ro.observe(root.offsetParent||document.body)}
-window.MBCalc={toggle(){root.hidden=!root.hidden;if(!root.hidden){MJ();render();root.style.top='10px';fit();root.focus({preventScroll:true})}return!root.hidden},fit,isOpen:()=>!root.hidden,press,state:st};
+window.MBCalc={toggle(){root.hidden=!root.hidden;if(!root.hidden){Object.assign(st,{inp:'',cur:0,res:null,showDec:false,engS:0,shift:false,alpha:false,hyp:false,pend:null,menu:null,msg:null,list:null,prompt:null,hi:-1});MJ();render();root.style.top='10px';fit();root.focus({preventScroll:true})}return!root.hidden},fit,isOpen:()=>!root.hidden,press,state:st};
 render();
 })();

@@ -64,7 +64,7 @@ header #calchb.open{background:#fff;color:var(--brand)}
   <span class="brand"><img class="avatar" src="avatar.jpg" alt="Mr. Peter Magdy" width="42" height="42"><span class="ttl"><b>Mr. Peter Magdy</b><small>Math whiteboard</small></span></span>
   <button class="lab open" data-act="open" data-ic="open" title="Open a PDF or image to write on"><span>Open PDF</span></button>
   <button class="lab ghost" data-pop="recent" data-ic="files" title="Recent files: switch between your PDFs and boards"><span>Recent</span></button>
-  <button class="lab ghost" data-pop="calcs" data-ic="calc" id="calchb" title="Scientific and graphing calculators"><span>Calculators</span></button>
+  <button class="lab ghost" data-act="calc" data-ic="calc" id="calchb" title="Scientific calculator"><span>Calculator</span></button>
   <button class="lab" data-act="thumbs" data-ic="thumbs" id="thb" title="Show or hide page thumbnails"><span class="hl">Pages</span></button>
   <span class="seg"><button id="undo" data-act="undo" data-ic="undo" aria-label="Undo" title="Undo (Ctrl+Z)"></button><button id="redo" data-act="redo" data-ic="redo" aria-label="Redo" title="Redo (Ctrl+Y)"></button></span>
   <span class="seg"><button id="prev" data-act="prev" aria-label="Previous file">‹</button><span id="pg">1 / 1</span><button id="next" data-act="next" aria-label="Next file">›</button><button data-act="add" aria-label="New whiteboard" title="New whiteboard">+</button></span>
@@ -105,6 +105,23 @@ header #calchb.open{background:#fff;color:var(--brand)}
 #cv{display:block;touch-action:none;cursor:crosshair}
 #world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;pointer-events:none;z-index:2}
 #world>*{pointer-events:auto}
+
+/* Catchy icon tiles */
+.tb{color:#fff;transition:transform .12s}
+.tb>span:first-child{width:44px;height:38px;border-radius:13px;color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--g) 62%,#fff) 0%,var(--g) 48%,color-mix(in srgb,var(--g) 78%,#000) 100%);box-shadow:0 3px 8px color-mix(in srgb,var(--g) 38%,transparent),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.12);transition:transform .12s,box-shadow .12s,filter .12s}
+.tb svg{width:22px;height:22px;stroke-width:2.1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.22))}
+.tb:hover:not([aria-pressed=true])>span:first-child{background:linear-gradient(150deg,color-mix(in srgb,var(--g) 62%,#fff) 0%,var(--g) 48%,color-mix(in srgb,var(--g) 78%,#000) 100%);filter:brightness(1.08) saturate(1.1);transform:translateY(-1px)}
+.tb[aria-pressed=true]>span:first-child{background:linear-gradient(150deg,color-mix(in srgb,var(--g) 62%,#fff) 0%,var(--g) 48%,color-mix(in srgb,var(--g) 78%,#000) 100%);transform:scale(1.06);box-shadow:0 0 0 2.5px var(--ui),0 0 0 5px var(--g),0 6px 14px color-mix(in srgb,var(--g) 45%,transparent)}
+.tb[aria-pressed=true] .tl{color:var(--g)}
+#styleb>span:first-child{background:conic-gradient(from 210deg,#ef4444,#f59e0b,#eab308,#22c55e,#0ea5e9,#6366f1,#a855f7,#ef4444)!important}
+#styleb #sdot{box-shadow:0 0 0 3px #fff,0 2px 6px rgba(0,0,0,.35)}
+header [data-ic]>svg:first-child{width:26px;height:26px;padding:4px;box-sizing:border-box;border-radius:8px;color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--hc,#60a5fa) 60%,#fff),var(--hc,#60a5fa) 55%,color-mix(in srgb,var(--hc,#60a5fa) 80%,#000));box-shadow:0 2px 5px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.4);stroke-width:2.4}
+header [data-ic="open"]{--hc:#1d4ed8}header [data-ic="files"]{--hc:#8b5cf6}header [data-ic="calc"]{--hc:#ea580c}header [data-ic="thumbs"]{--hc:#14b8a6}
+header [data-ic="undo"],header [data-ic="redo"]{--hc:#0ea5e9}header [data-ic="clear"]{--hc:#ef4444}header [data-ic="img"]{--hc:#22c55e}header [data-ic="pdf"]{--hc:#f97316}
+header [data-ic="timer"]{--hc:#eab308}header [data-ic="app"]{--hc:#6366f1}header [data-ic="full"]{--hc:#06b6d4}
+header button:disabled>svg{filter:grayscale(1)}
+.tb .tl{margin-top:3px}
+@media(max-width:1400px){#tbtn .hl{display:none}}
 </style>
 <div id="app">
 <nav id="side" aria-label="Tools"></nav>
@@ -262,11 +279,6 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--tx);background:tra
     <p class="err" id="eqerr"></p>
     <div class="row"><button class="prim" id="eqok">Insert</button><button data-act="eqcancel">Cancel</button></div>
     <p class="hint">Type ^ for powers and _ for subscripts. The buttons add fractions, roots and symbols. Tap an equation with this tool to edit it.</p>
-  </div>
-  <div class="pop r" id="pop-calcs">
-    <h3>Calculators</h3>
-    <div class="opts"><button class="prim" data-act="calc">Scientific calculator</button><button class="prim" data-act="gcalc">Graphing calculator</button></div>
-    <p class="hint">Switch between them with the tabs at the top of the calculator. Drag it anywhere.</p>
   </div>
   <div class="pop r" id="pop-recent">
     <h3>Recent files</h3>
@@ -914,10 +926,6 @@ async function boardAddTex(tex){try{const fs=EFS[6],r=await texToSvg(tex,fs),c0=
   catch(e){toast(e&&e.message==='load'?'Couldn’t load the equation tool. Check your connection.':'Couldn’t add that to the board')}}
 async function boardAddPic(url,w,h){const id=uid(),im=new Image();im.src=url;await im.decode().catch(()=>{});IMG.set(id,im);try{await idbPut(id,url)}catch(e){}
   const c0=toW([W/2,H/2]);push();P().items.push({t:'pic',id,a:[r1(c0[0]-w/2),r1(c0[1]-h/2)],bw:w,bh:h});sel=[P().items.length-1];setTool('select');save();draw();syncUI();placeSelBar();toast('Added to the board. Drag it where you need it')}
-function calcTab(to){const S=window.MBCalc,G=window.MBGCalc;if(!S||!G)return;const api=to==='gra'?G:S,other=to==='gra'?S:G,from=document.getElementById(to==='gra'?'calc':'gcalc'),dest=document.getElementById(to==='gra'?'gcalc':'calc');
-  let pos=null;if(other.isOpen()){const r=from.getBoundingClientRect(),pr=(from.offsetParent||document.body).getBoundingClientRect();pos={l:Math.max(0,r.left-pr.left)+'px',t:Math.max(0,r.top-pr.top)+'px'};other.toggle()}if(!api.isOpen())api.toggle();
-  if(pos){dest.style.right='auto';dest.style.transformOrigin='top left';dest.style.left=pos.l;dest.style.top=pos.t;api.fit&&api.fit();const pp=dest.offsetParent,r=dest.getBoundingClientRect(),pr=pp.getBoundingClientRect();if(r.right>pr.right)dest.style.left=Math.max(0,pr.width-r.width)+'px';if(r.bottom>pr.bottom)dest.style.top=Math.max(0,pr.height-r.height)+'px'}syncUI()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ctab]');if(!b)return;e.stopPropagation();if(b.getAttribute('aria-selected')!=='true')calcTab(b.dataset.ctab)},true);
 let DESK=null;
 function showApp(st){const b=$('#appb');if(!b)return;const open=st==='installed'&&DESK&&DESK.install&&DESK.install.open;b.hidden=!(st==='available'||open);document.body.classList.toggle('hasapp',!b.hidden);b.dataset.mode=open?'open':'install';b.querySelector('.hl').textContent=open?'Open app':'Get app';b.title=open?'Open the installed app':'Install as an app on this computer'}
 function appIcon(){return new Promise(ok=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');const r=(x,y,w,h,rr)=>{g.beginPath();g.moveTo(x+rr,y);g.arcTo(x+w,y,x+w,y+h,rr);g.arcTo(x+w,y+h,x,y+h,rr);g.arcTo(x,y+h,x,y,rr);g.arcTo(x,y,x+w,y,rr);g.closePath()};
@@ -978,8 +986,8 @@ const ACT={
   seledit(){const i=sel[0],it=P().items[i];if(!it)return;if(it.t==='text')editText(i);else if(it.t==='eq')openEq(i);else if(it.g)openGW(i)},
   graphwin(){openGW(-1)},gclose(){$('#gwin').hidden=true},gzin(){gZoom(.8)},gzout(){gZoom(1.25)},gzreset(){GW.cx=0;GW.cy=0;GW.upp=1/40;renderGW()},ginsert(){gInsert()},
   ...TPA,
-  calc(){closePops();if(window.MBCalc&&MBCalc.isOpen())MBCalc.toggle();else calcTab('sci')},
-  gcalc(){closePops();if(window.MBGCalc&&MBGCalc.isOpen())MBGCalc.toggle();else calcTab('gra')},
+  calc(){closePops();window.MBCalc&&MBCalc.toggle();syncUI()},
+  gcalc(){closePops();window.MBGCalc&&MBGCalc.toggle();syncUI()},
   tstop(){clearInterval(tInt);$('#tlab').textContent='';$('#tbtn').classList.remove('done');closePops()}
 };
 
@@ -992,7 +1000,7 @@ function syncUI(){
   $$('[data-tdot]').forEach(d=>{const t=S.ts[d.dataset.tdot];d.style.background=inkC(t.c)});
   $('#protb').setAttribute('aria-pressed',prot.classList.contains('on'));
   $('#rulerb').setAttribute('aria-pressed',$('#ruler').classList.contains('on'));
-  $('#compb').setAttribute('aria-pressed',cs.on);{const on=!!(window.MBCalc&&window.MBCalc.isOpen()),g=!!(window.MBGCalc&&window.MBGCalc.isOpen());$('#calcb')&&$('#calcb').setAttribute('aria-pressed',on);$('#gcalcb')&&$('#gcalcb').setAttribute('aria-pressed',g);$('#calchb').classList.toggle('open',on||g)}
+  $('#compb').setAttribute('aria-pressed',cs.on);{const on=!!(window.MBCalc&&window.MBCalc.isOpen()),g=!!(window.MBGCalc&&window.MBGCalc.isOpen());$('#calcb')&&$('#calcb').setAttribute('aria-pressed',on);$('#gcalcb')&&$('#gcalcb').setAttribute('aria-pressed',g);$('#calchb').classList.toggle('open',on)}
   $('#thb').setAttribute('aria-pressed',!!S.thumbs);
   const d=$('#sdot'),dz=Math.max(10,size*1.6+6);d.style.background=inkC(col);d.style.width=d.style.height=dz+'px';
   document.body.classList.toggle('chalk',S.board==='chalk');
@@ -1048,11 +1056,11 @@ document.addEventListener('keyup',e=>{if(e.key===' '){spaceDown=false;syncCursor
 
 /* ---------- build ---------- */
 {const TT=Object.fromEntries(TOOLS),SL='light-dark(#475569,#cbd5e1)';
- const SIDE=[['h','Move'],['tool','select','Select',SL],['tool','hand','Pan',SL],['h','Write'],['tool','pen','Pen','#2563eb'],['tool','hl','Highlight','#d97706'],['tool','eraser','Eraser','light-dark(#64748b,#94a3b8)'],['tool','laser','Laser','#dc2626'],
-  ['h','Shapes'],['tool','line','Line','#0d9488'],['tool','arrow','Arrow','#0d9488'],['tool','rect','Box','#0d9488'],['tool','circle','Circle','#0d9488'],
-  ['h','Maths'],['tool','text','Text','#7c3aed'],['tool','eq','Equation','#7c3aed'],['pop','syms','Symbols','#7c3aed','','Maths symbols to type into text'],['act','graphwin','Graph','#16a34a','','Graph plotter'],['act','calc','Scientific','light-dark(#334155,#cbd5e1)','calcb','Scientific calculator'],['act','gcalc','Graphing','light-dark(#334155,#cbd5e1)','gcalcb','Graphing calculator'],
-  ['h','Style'],['pop','style','Colour','var(--tx)','styleb','Colour and thickness'],['pop','paper','Paper','#16a34a','','Background: lines, grids, axes'],
-  ['h','Tools'],['act','ruler','Ruler','#b45309','rulerb','Ruler'],['act','compass','Compass','#b45309','compb','Compass'],['act','prot','Protractor','#b45309','protb','Protractor'],['act','tracing','Tracing','#c99a06','traceb','Tracing paper for transformations']];
+ const SIDE=[['h','Move'],['tool','select','Select','#4f46e5'],['tool','hand','Pan','#0891b2'],['h','Write'],['tool','pen','Pen','#2563eb'],['tool','hl','Highlight','#f59e0b'],['tool','eraser','Eraser','#f97316'],['tool','laser','Laser','#ef4444'],
+  ['h','Shapes'],['tool','line','Line','#14b8a6'],['tool','arrow','Arrow','#0ea5e9'],['tool','rect','Box','#10b981'],['tool','circle','Circle','#22c55e'],
+  ['h','Maths'],['tool','text','Text','#7c3aed'],['tool','eq','Equation','#6366f1'],['pop','syms','Symbols','#a855f7','','Maths symbols to type into text'],['act','graphwin','Graph','#16a34a','','Graph plotter'],['act','calc','Scientific','#ea580c','calcb','Scientific calculator'],['act','gcalc','Graphing','#0284c7','gcalcb','Graphing calculator'],
+  ['h','Style'],['pop','style','Colour','#7c3aed','styleb','Colour and thickness'],['pop','paper','Paper','#65a30d','','Background: lines, grids, axes'],
+  ['h','Tools'],['act','ruler','Ruler','#d97706','rulerb','Ruler'],['act','compass','Compass','#b45309','compb','Compass'],['act','prot','Protractor','#c2410c','protb','Protractor'],['act','tracing','Tracing','#0d9488','traceb','Tracing paper for transformations']];
  const ICK={calc:'calc',gcalc:'gcalc',tracing:'trace',paper:'paper',graphwin:'graph',syms:'syms',ruler:'ruler',compass:'compass',prot:'prot'};
  $('#side').innerHTML=SIDE.map(x=>{if(x[0]==='h')return`<span class="gh">${x[1]}</span>`;const [kind,k,l,c,id,tip]=x,t=tip||TT[k]||l,attr=kind==='tool'?`data-tool="${k}"`:kind==='pop'?`data-pop="${k}"`:`data-act="${k}"`,ic=(k==='style'?'<i id="sdot"></i>':svg(ICK[k]||k))+(kind==='tool'&&TDEF[k]?`<i class="tdot" data-tdot="${k}"></i>`:'');
   return`<button class="tb" ${attr}${id?` id="${id}"`:''} style="--g:${c}" title="${t}" aria-label="${l}"><span>${ic}</span><span class="tl">${l}</span></button>`}).join('')}

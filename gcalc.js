@@ -215,7 +215,7 @@ function graphKey(id,S){const g=st.g;
 /* ---------- drawing ---------- */
 const root=document.createElement('div');root.id='gcalc';root.hidden=true;root.tabIndex=-1;root.setAttribute('role','dialog');root.setAttribute('aria-label','Graphing calculator');
 const kb=(id,extra='')=>{const k=KM[id];return`<div class="gq ${k[4]||''} ${extra}"><span class="gql"><b class="s">${k[2]}</b><b class="a">${k[3]==='␣'?'':k[3]}</b></span><button data-gk="${id}" aria-label="${k[1]}">${k[1]}</button></div>`};
-root.innerHTML=`<div class="gbar"><i class="ggrip" aria-hidden="true"></i><div class="ctabs" role="tablist"><button role="tab" data-ctab="sci" aria-selected="false">Scientific</button><button role="tab" data-ctab="gra" aria-selected="true">Graphing</button></div><span></span><button data-gact="copy" title="Put a picture of the screen on the board">Copy to board</button><button data-gact="close" aria-label="Close graphing calculator">×</button></div>
+root.innerHTML=`<div class="gbar"><i class="ggrip" aria-hidden="true"></i><b>Graphing calculator</b><span></span><button data-gact="copy" title="Put a picture of the screen on the board">Copy to board</button><button data-gact="close" aria-label="Close graphing calculator">×</button></div>
 <div class="gbody"><div class="gscreen"><canvas id="gcv2" width="${SW*2}" height="${SH*2}" aria-label="Calculator screen"></canvas></div>
 <div class="grow5">${['y','win','zoom','trace','graph'].map(k=>kb(k)).join('')}</div>
 <div class="gmid"><div class="gleft">${['2nd','mode','del','alpha','xt','stat'].map(k=>kb(k)).join('')}</div>
@@ -349,6 +349,6 @@ let gtex=false;function gTexLabels(){if(gtex||!window.MathJax||!MathJax.tex2svg)
   const sv=t=>{try{const s=MathJax.tex2svg(t,{display:false}).querySelector('svg');if(s){s.setAttribute('aria-hidden','true');s.style.verticalAlign='middle'}return s}catch(e){return null}};
   for(const k in GKT){const b=root.querySelector(`[data-gk=${k}]`),s=sv(GKT[k]);if(b&&s){b.replaceChildren(s);b.classList.add('tx')}}
   for(const k in GST){const el=root.querySelector(`[data-gk=${k}]`)?.parentElement?.querySelector('.gql .s'),s=sv(GST[k]);if(el&&s){el.replaceChildren(s);el.classList.add('tx')}}}
-window.MBGCalc={toggle(){root.hidden=!root.hidden;if(!root.hidden){if(H.loadMJ)H.loadMJ().then(()=>gTexLabels()).catch(()=>{});if(!root.style.left)root.style.left='96px';root.style.top='10px';fit();draw();root.focus({preventScroll:true});root.style.zIndex=10;const o=document.getElementById('calc');if(o)o.style.zIndex=9}return!root.hidden},isOpen:()=>!root.hidden,press,state:st,fit};
+window.MBGCalc={toggle(){root.hidden=!root.hidden;if(!root.hidden){Object.assign(st,{scr:'home',inp:'',cur:0,lines:[],second:false,alpha:false,alock:false,err:null,menu:null});if(H.loadMJ)H.loadMJ().then(()=>gTexLabels()).catch(()=>{});if(!root.style.left)root.style.left='96px';root.style.top='10px';fit();draw();root.focus({preventScroll:true});root.style.zIndex=10;const o=document.getElementById('calc');if(o)o.style.zIndex=9}return!root.hidden},isOpen:()=>!root.hidden,press,state:st,fit};
 draw();
 })();
