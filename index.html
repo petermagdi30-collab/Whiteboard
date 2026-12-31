@@ -159,7 +159,7 @@ header #calchb.open{background:#fff;color:var(--brand)}
 .sw{position:relative}
 .sw::after{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 #pop-style{width:auto;max-width:calc(100% - 16px)}
-#pop-style{display:grid;grid-template-columns:auto auto;grid-template-areas:'h1 h2' 'c s';column-gap:14px;row-gap:6px;align-items:start;padding:12px}
+#pop-style.open{display:grid}#pop-style{grid-template-columns:auto auto;grid-template-areas:'h1 h2' 'c s';column-gap:14px;row-gap:6px;align-items:start;padding:12px}
 #pop-style #palh{grid-area:h1;margin:0;max-width:64px;line-height:1.15}#pop-style #sizh{grid-area:h2;margin:0;max-width:64px;line-height:1.15}
 #pop-style #cols{grid-area:c;display:flex;flex-direction:column;flex-wrap:nowrap;gap:6px;margin:0}#pop-style #sizes{grid-area:s;display:flex;flex-direction:column;flex-wrap:nowrap;gap:6px;margin:0}
 #pop-style .hint{display:none}
