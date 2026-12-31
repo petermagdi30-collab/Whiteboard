@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Mr. Peter Magdy">
 <script>/* Standalone version: save files with the browser's own download */
 window.claude={use:async n=>n==='downloads'?{save:async o=>{const u=URL.createObjectURL(o.data),a=document.createElement('a');a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:'saved'}}}:null};
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}))}
 </script>
 
 <meta name="claude:search" content="A whiteboard app for teaching maths on a classroom screen or tablet, laid out like a PDF annotation tool with tools down the left and page thumbnails. Open PDF worksheets or images and write notes on them, draw with pens and shapes, type formatted equations, select and move work, use a ruler, compass and protractor, switch between lined, squared, graph, isometric, axes and polar paper, plot functions, and export everything as a PDF.">
