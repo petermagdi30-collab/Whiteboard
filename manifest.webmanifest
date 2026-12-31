@@ -2,7 +2,7 @@
   "name": "Mr. Peter Magdy – Math whiteboard",
   "short_name": "Mr. Peter Magdy",
   "description": "Maths whiteboard with PDF notes, graph plotting, tracing paper and scientific and graphing calculators.",
-  "id": "./",
+  "id": "/Whiteboard/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
